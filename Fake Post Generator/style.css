@@ -1,0 +1,851 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+.bluebox {
+    min-height: 850px;
+    width: 100%;
+    background: rgba(0, 138, 237, 1);
+    position: relative;
+    overflow: visible;
+}
+
+.bluebox p
+{
+    color:white;
+    margin-left:30px;
+    font-size: 40px;
+}
+.main-container {
+    display: flex;
+    gap: 20px;
+    border: 3px dashed transparent;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 40px;
+}
+
+
+.menu-bar {
+  background: #3aa0f3;
+  padding: 6px;
+  border-radius: 12px;
+  display: inline-flex;
+  margin-left: 200px;
+  margin-top: 50px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  margin: 2px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.menu-btn.active {
+  background: white;
+  color: #3aa0f3;
+}
+
+.content {
+  margin-top: 20px;
+  width: 550px;
+  margin-left: 200px;
+  background: #3aa0f3;
+  padding: 6px;
+  border-radius: 12px;
+  height: 300px;
+}
+
+.tab-content {
+  display: none;
+  background: transparent;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/*  instagram Post */
+.row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.field {
+    flex: 1;
+}
+
+.field.wide {
+    flex: 2;
+}
+
+label {
+    color: white;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+small {
+    color: #e6f3ff;
+    font-size: 11px;
+}
+
+/* UPLOAD BUTTON */
+.upload-btn {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    background: white;
+    color: #0077ff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.instapostview {
+  width: 300px;
+  margin-left: 600px;
+  background: #3aa0f3;
+  flex: 1;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: -280px;
+}
+
+.post-container {
+    width: 250px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-left:10px;
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+
+}
+
+/* PROFILE IMAGE */
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* POST IMAGE */
+.post-image {
+    width: 250px;
+    height: 170px;
+    background:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 20px 20px;
+    overflow: hidden;
+    margin-top: -10px;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+  
+.verified-badge {
+    width: 18px;
+    height: 18px;
+}
+ 
+.username {
+    font-weight: bold;
+    font-size: 14px;
+}
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    font-size: 20px;
+}
+
+.post-actions i {
+    cursor: pointer;
+}
+
+.left-icons i {
+    margin-right: 12px;
+}
+
+.down {
+    display: flex;
+    flex-direction: column;
+}
+
+.location
+{
+    font-size: 11px; 
+    display: block;
+}
+.location span {
+    font-size: 12px;
+}
+.likes {
+    font-size: 14px;
+    padding: 0px 10px;
+}
+.likes span {
+    margin-right: 5px;
+}
+
+.caption {
+    font-size: 14px;
+    padding: 1px 10px ;
+    color: #333;
+}
+
+.caption span {
+    margin-right: 5px;
+}
+
+.comment {
+    font-size: 14px;
+    padding: 1px 10px ;
+    color:gray;
+    
+}
+
+.comment span {
+    margin-right: 5px;
+}
+
+.time {
+    font-size: 12px;
+    padding: 1px 10px 2px;
+    color: grey;
+}
+
+.time span {
+    margin-right: 5px;
+}
+
+/*Facebook*/
+.fbpostview {
+  width: 350px;
+  margin-left: 600px;
+  background: #3aa0f3;
+  flex: 1;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: -290px;
+}
+.fbpostcontainer {
+    width: 300px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-left:10px;
+}
+
+/* FB Profile Image */
+.fb-profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.fb-profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* FB Post Image */
+.fb-post-image {
+    width: 300px;
+    height: 200px;
+    background:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 20px 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.fb-post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.fbtime
+{
+    font-size: 13px; 
+    display: block;
+}
+.fbtime span {
+    font-size: 12px;
+}
+
+.fbcaption {
+    font-size: 14px;
+    color: #333;
+}
+
+.fbcaption span {
+    padding: 2px 10px 2px ;
+    
+}
+
+.fblike
+{
+    color: grey;
+    font-size: 12px;
+}
+.fblike span
+{
+    margin-left:30px;
+}
+
+.fbcomment
+{
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.fbcomment span
+{
+    
+    color:darkgrey;
+}
+
+/*Linkedin*/
+.lipostview {
+  width: 350px;
+  margin-left: 600px;
+  background: #3aa0f3;
+  flex: 1;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: -280px;
+}
+.lipostcontainer {
+    width: 300px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-left:10px;
+}
+
+/* LinkedIn Profile Image */
+.li-profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #ddd;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.li-profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* LinkedIn Post Image */
+.li-post-image {
+    width: 300px;
+    height: 200px;
+    background:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 20px 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.li-post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.liskill{
+    color: gray;
+    font-size: 12px;
+}
+
+.litime{
+    color: gray;
+    font-size: 12px;
+}
+
+.lilike
+{
+    color: gray;
+    font-size: 12px;
+    margin-left: 10px;
+    
+}
+.lilikepost
+{
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    margin-top: -4px;
+}
+
+ 
+.licaption {
+    font-size: 14px;
+    color: #333;
+    margin-left: 15px;
+}
+
+
+
+.xpostview {
+  width: 350px;
+  margin-left: 600px;
+  background: #3aa0f3;
+  flex: 1;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: -200px;
+}
+.xpostcontainer {
+    width: 300px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-left:10px;
+}
+
+.x-profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.x-profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.x-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.xid
+{
+font-size: 13px;
+}
+.xcaption {
+    font-size: 14px;
+    color: #333;
+    margin-left: 15px;
+}
+
+.xdatetime{
+    font-size: 12px;
+    color:gray;
+    margin-left: 15px;
+
+}
+.twitterfooter
+{
+    width: 300px;
+}
+
+.gmailpostview {
+  width: 350px;
+  margin-left: 600px;
+  background: #3aa0f3;
+  flex: 1;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: -280px;
+}
+.gmailpostcontainer {
+    width: 300px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-left:10px;
+}
+
+.gmail{
+    font-size: 13px;
+    color: gray;
+    margin-left: 15px;
+    margin-bottom: 7px;
+}
+
+.to{
+    font-size: 14px;
+    color: gray;
+}
+.mail{
+    font-size: 13px;
+    color:black;
+    margin-left: 15px;
+    margin-top: 25px;
+}
+
+.greybox
+{
+    width: 270px;
+    background-color:#dce3ea;
+    margin-left: 8px;
+    border-radius: 10px;
+}
+
+
+/* ICON BAR */
+.icon-container {
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+  margin-left: 10px;
+}
+
+.icon {
+  width:55px;
+  height:55px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+}
+
+.download { background:#2ecc71; }
+.share { background:#3498db; }
+.document { background:#9b59b6; }
+.palette { background:#f39c12; }
+
+img {
+  pointer-events: none;
+}
+
+
+.some-class {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.whitebox
+{
+    height:550px;
+    width:100%;
+    background-color:rgba(255,255,255,1);
+}
+
+.why
+{
+    
+    text-align: center;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+/* SECTION */
+.steps-section {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    gap: 30px;
+    margin-top: 140px;
+}
+
+/* STEP BOX */
+.step-box {
+    flex: 1;
+    position: relative;
+}
+
+/* NUMBER CIRCLE */
+.step-number {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 40px;
+    height: 40px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* CARD */
+.step-card {
+    height: 130px;
+    width: 300px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e5e5e5, #cfd3d6);
+    margin-bottom: 12px;
+}
+
+/* TEXT */
+.step-box h3 {
+    color: #0d6efd;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.step-box p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.my-button
+{
+    background-color:rgba(0, 138, 237, 1);
+    color: white;
+    width: 283;
+    height: 62;
+    border-radius: 16px;
+    height: 50px;
+    width: 200px;
+    border: none;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 50px;      
+}
+
+/* SECTION */
+.info-section {
+    max-width: 1100px;
+    margin: auto;
+    margin-top: 100px;
+    background-color: white;
+}
+
+.info-section h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+/* CONTENT */
+.content-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+/* IMAGE */
+.image-box img {
+width: 240px;
+height: 500px;
+opacity: 1;
+margin-left: 150px;
+
+}
+
+/* ACCORDION */
+.accordion {
+    flex: 1;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #dce3ea;
+    padding: 15px 0;
+    width: 510px;
+}
+
+.accordion-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    color:rgba(0, 138, 237, 1);
+    cursor: pointer;
+}
+
+.accordion-content {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+
+
+/* FOOTER */
+.footer {
+    max-width: 1100px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    background-color: white;
+}
+
+.footer-left {
+    max-width: 300px;
+    margin-left: 70px;
+}
+
+.footer-left .highlight {
+    color:rgba(0, 138, 237, 1);
+    margin-bottom: 10px;
+    
+}
+
+.footer-links {
+    display: flex;
+    gap: 60px;
+    margin-right: 150px;
+}
+
+.footer-links h4 {
+    margin-bottom: 10px;
+    color:rgba(0, 138, 237, 1);
+}
+
+.footer-links a {
+    display: block;
+    color: #555;
+    text-decoration: none;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color:rgba(0, 138, 237, 1);
+}
+
+/* COPYRIGHT */
+hr {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 30px 0;
+    width: 900px;
+    margin-left: 150px;
+}
+
+.copyright {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    background-color: white;
+}
+
+.copyright p
+{
+    margin-left: 70px;
+}
+
+.copyright p span
+{
+    color:rgba(0, 138, 237, 1);
+}
+
+.copyright a {
+    text-decoration: none;
+    color:rgba(0, 138, 237, 1);
+    margin-left:15px;
+}
+
+.terms
+{
+    margin-right:150px;
+}
+
+/* CLOUD BACKGROUND */
+.cloud-wrapper {
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cloud-wrapper img {
+    width: 100%;
+    height: auto;
+}
+
+/* KEEP ALL CONTENT ABOVE CLOUD */
+.menu-bar,
+.content,
+.instapostview,
+.fbpostview,
+.xpostview,
+.lipostview,
+.gmailpostview,
+.whitebox,
+.icon-container {
+    position: relative;
+    z-index: 5;
+}
+
+/* ICONS ALWAYS CLICKABLE */
+.icon-container {
+    z-index: 10;
+}

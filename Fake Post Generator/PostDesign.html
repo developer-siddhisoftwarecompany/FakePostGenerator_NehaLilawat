@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake Post Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <div class="bluebox">
+      <p>ToolsWala</p>
+      <div class="menu-bar">
+            <button class="menu-btn active" onclick="openTab(event,'instagram')">Instagram</button>
+            <button class="menu-btn" onclick="openTab(event,'facebook')">Facebook</button>
+            <button class="menu-btn" onclick="openTab(event,'x')">X</button>
+            <button class="menu-btn" onclick="openTab(event,'linkedin')">LinkedIn</button>
+            <button class="menu-btn" onclick="openTab(event,'gmail')">Gmail</button>
+            <button class="menu-btn" onclick="openTab(event,'snapchat')">Snapchat</button>
+        </div>
+
+        <div class="content">
+            <!-- Instagram Tab -->
+            <div id="instagram" class="tab-content active">
+                <div class="row">
+                    <div class="field">
+                        <label>UserName</label>
+                        <input type="text" id="myInput" placeholder="Type here..." onkeyup="showText()">
+                    </div>
+                    <div class="field">
+                        <label>User Profile</label>
+                        <input type="file" id="instaProfileInput" accept="image/*" hidden>
+                        <button class="upload-btn" onclick="uploadInstaProfile()">Upload Profile Picture</button>
+                    </div>
+                    <div class="field">
+                        <label>Badge</label>
+                        <select onchange="toggleBadge(this.value)">
+                            <option value="show">Show</option>
+                            <option value="hide">Hide</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label>Likes</label>
+                        <input type="text" placeholder="500K" id="likes" onkeyup="showLikes()" >
+                    </div>
+                    <div class="field">
+                        <label>Comment</label>
+                        <input type="text" placeholder="20K" id="comments" onkeyup="showComment()">
+                    </div>
+                    <div class="field">
+                        <label>Time</label>
+                        <input type="text" placeholder="5 hours ago" id="times" onkeyup="showTime()">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label>Caption</label>
+                        <input type="text" id="captions" placeholder="Type here..." onkeyup="showCaption()">
+                    </div>
+                    <div class="field">
+                        <label>Post Image</label>
+                        <input type="file" id="instaPostInput" accept="image/*" hidden>
+                        <button class="upload-btn" onclick="uploadInstaPost()">Upload Post Image</button>
+                    </div>
+                    <div class="field">
+                        <label>Location</label>
+                        <input type="text" id="locations" placeholder="Type Location" onkeyup="showLocation()">
+                    </div>
+                </div>
+
+                <div class="instapostview">
+                    <div class="post-container" id="instaBox">
+                        <!-- Header -->
+                        <div class="post-header">
+                            <div class="profile">
+                                <div class="x-profile-row">
+                                    <div class="profile-pic" id="instaProfilePreview"></div>
+                                    <div class="down">
+                                        <span style="font-weight: bold;font-size: 14px;" id="output"></span>
+                                        <div class="location"><span id="location"></span></div>
+                                    </div>
+                                    <svg id="badge" class="verified-badge" viewBox="0 0 24 24">
+                                        <path d="M12 1.8l2.6 1.4 3-.3 1.7 2.5 2.8 1.1-.4 3L23.5 12l-1.8 2.5.4 3-2.8 1.1-1.7 2.5-3-.3L12 22.2l-2.6-1.4-3 .3-1.7-2.5-2.8-1.1.4-3L0.5 12l1.8-2.5-.4-3 2.8-1.1 1.7-2.5 3 .3L12 1.8z" fill="#1DA1F2"/>
+                                        <path d="M9.5 12.5l1.7 1.7 3.8-4" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Post Image -->
+                        <div class="post-image" id="instaPostPreview"></div>
+                        <!-- Actions -->
+                        <div class="post-actions">
+                            <div class="left-icons">
+                                <i class="fa-regular fa-heart"></i>
+                                <i class="fa-regular fa-comment"></i>
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </div>
+                            <i class="fa-regular fa-bookmark"></i>
+                        </div>
+                        <div class="likes"><span id="like"></span></div>
+                        <div class="caption">
+                            <span style="font-weight: bold;" id="output2"></span>
+                            <span id="caption"></span>
+                        </div>
+                        <div class="comment"><span id="comment"></span></div>
+                        <div class="time"><span id="time"></span></div>
+                    </div>
+                    <div class="icon-container">
+                        <div class="icon download" onclick="downloadinstaPost()"><i class="fas fa-arrow-down"></i></div>
+                        <div class="icon share" onclick="shareinstaPost()"><i class="fas fa-share-nodes"></i></div>
+                        <div class="icon document" onclick="copyinstaPost()"><i class="fas fa-file-lines"></i></div>
+                        <div class="icon palette"><i class="fas fa-palette"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Facebook Post-->
+        
+                <div id="facebook" class="tab-content">
+                    <div class="row">
+                        <div class="field">
+                            <label>UserName</label>
+                            <input type="text" id="fbuser" placeholder="Type here..." onkeyup="fbusername()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>User Profile</label>
+                            <input type="file" id="fbProfileInput" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="uploadFbProfile()">Upload Profile Picture</button>
+                        </div>
+                        
+                        <div class="field">
+                            <label>Time</label>
+                            <input type="text" placeholder="5 hours ago" id="fbtime" onkeyup="fbTime()">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                           <label>Caption</label>
+                            <input type="text" id="fbcaption" placeholder="Type here..." onkeyup="fbCaption()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>Post Image</label>
+                            <input type="file" id="fbPostInput" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="uploadFbPost()">Upload Post Image</button>
+                        </div>
+                        
+                        <div class="field">
+                            <label>Likes</label>
+                            <input type="text" placeholder="500K" id="fblike" onkeyup="fbLike()" >
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>Comment</label>
+                            <input type="text" placeholder="20K" id="fbcomment" onkeyup="fbComment()">
+                        </div>
+                    </div>
+
+                    <div class="fbpostview">
+                        <div class="fbpostcontainer" id="fbBox">
+                            <div class="post-header">
+                                <div class="profile">
+                                    <div class="x-profile-row">                                    
+                                        <div class="fb-profile-pic" id="fbProfilePreview"><!-- Profile image will appear here --></div>
+                                        <div class="down">
+                                            <span style="font-weight: bold;" id="showfbusername"></span>
+                                            <div class="fbtime"><span id="showfbtime"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fbcaption">
+                                <span id="showfbcaption"></span>
+                            </div>
+                            <br>
+                            <div class="fb-post-image" id="fbPostPreview"><!-- Post image will appear here --></div>
+                            <br>
+                            <!-- Likes/Comment -->
+                            <div class="fblike">
+                                <img width="25px" height="25px" style="position: absolute; margin-top: -3px;" src="images/fblike.jpeg">
+                                <span id="showfblike"></span>
+                                <span class="fbcomment" id="showfbcomment"></span>
+                            </div>
+                            <br>
+                            <img width="300px" src="images/fbfooter.jpeg" >
+                        </div>
+                        <div class="icon-container">
+                            <div class="icon download" onclick="downloadfbPost()"><i class="fas fa-arrow-down"></i></div>
+                            <div class="icon share" onclick="sharefbPost()"><i class="fas fa-share-nodes"></i></div>
+                            <div class="icon document" onclick="copyfbPost()"><i class="fas fa-file-lines"></i></div>
+                            <div class="icon palette" ><i class="fas fa-palette"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--Twitterr-->
+
+                <div id="x" class="tab-content">
+                    <div class="row">
+                        <div class="field">
+                            <label>UserName</label>
+                            <input type="text" id="xuser" placeholder="Type here..." onkeyup="xusername()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>User Profile</label>
+                            <input type="file" id="xProfileInput" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="uploadXProfile()">Upload Profile Picture</button>
+   
+                        </div>
+                        
+                        <div class="field">
+                            <label>ID</label>
+                            <input type="text" placeholder="@------" id="xid" onkeyup="xId()">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                           <label>Caption</label>
+                            <input type="text" id="xcaption" placeholder="Type here..." onkeyup="xCaption()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>Time</label>
+                            <input type="text" placeholder="3:15" id="xtime" onkeyup="xtime()" >
+                        </div>
+                        <div class="field">
+                            <label>Date</label>
+                            <input type="text" placeholder="500K" id="xdate" onkeyup="xdate()" >
+                        </div>
+                    </div>
+
+                    <div class="xpostview">
+                        <div class="xpostcontainer" id="xBox">
+                            <div class="post-header">
+                                <div class="profile">
+                                    <div class="x-profile-row">
+                                        <div class="x-profile-pic" id="xProfilePreview"><!-- Profile image will appear here --></div>
+                                        <div class="down">
+                                            <span style="font-weight: bold;" id="showxusername"></span>
+                                            <div class="xid"><span id="showxid"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="xcaption">
+                                <span id="showxcaption"></span>
+                            </div>
+                            <br>
+
+                            <div class="xdatetime">
+                                <span id="showxtime"></span>
+                                <span id="showxdate"></span>
+                            </div>
+                            <img class="twitterfooter" src="images/twitterfooter.jpeg" class="someclass">
+                        </div>
+                        <div class="icon-container">
+                            <div class="icon download" onclick="downloadxPost()"><i class="fas fa-arrow-down"></i></div>
+                            <div class="icon share" onclick="sharexPost()"><i class="fas fa-share-nodes"></i></div>
+                            <div class="icon document" onclick="copyxPost()"><i class="fas fa-file-lines"></i></div>
+                            <div class="icon palette" ><i class="fas fa-palette"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Linkedin Post-->
+
+                <div id="linkedin" class="tab-content">
+                    <div class="row">
+                        <div class="field">
+                            <label>UserName</label>
+                            <input type="text" id="liusername" placeholder="Type here..." onkeyup="liUsername()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>User Profile</label>
+                            <input type="file" id="liProfileInput" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="uploadLiProfile()">Upload Profile Picture</button>
+                        </div>
+                        
+                        <div class="field">
+                            <label>Skills</label>
+                            <input type="text" placeholder="skills" id="liskill" onkeyup="liSkill()">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                           <label>Caption</label>
+                            <input type="text" id="licaption" placeholder="Type here..." onkeyup="liCaption()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>Post Image</label>
+                            <input type="file" id="liPostInput" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="uploadLiPost()">Upload Post Image</button>  
+                        </div>
+                        
+                        <div class="field">
+                            <label>Likes</label>
+                            <input type="text" placeholder="500K" id="lilike" onkeyup="liLike()" >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label>Time</label>
+                            <input type="text" placeholder="20K" id="litime" onkeyup="liTime()">
+                        </div>
+                    </div>
+                    <div class="lipostview">
+                        <div class="lipostcontainer" id="liBox">
+                            <div class="post-header">
+                                <div class="profile">
+                                    <div class="x-profile-row">
+                                        <div class="li-profile-pic" id="liProfilePreview"><!-- Profile image will appear here --></div>
+                                        <div class="down">
+                                            <span style="font-weight: bold;" id="showliusername"></span>
+                                            <div class="liskill"><span id="showliskill"></span></div>
+                                            <span class="litime" id="showlitime"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="licaption">
+                                <span id="showlicaption"></span>
+                            </div>
+                            <br>
+                            <div class="li-post-image" id="liPostPreview"><!-- Post image will appear here --></div>
+                            <br>
+                            <!-- Likes/Comment -->
+                            <div class="lilike">
+                                <img class="lilikepost" src="images/lilike.jpeg" class="someclass">
+                                <span style="margin-left: 25px;" id="showlilike"></span>
+                            </div>
+                            <img width="300px" src="images/lifooter.jpeg" class="someclass">
+                        </div>
+                        <div class="icon-container">
+                            <div class="icon download" onclick="downloadliPost()"><i class="fas fa-arrow-down"></i></div>
+                            <div class="icon share" onclick="shareliPost()"><i class="fas fa-share-nodes"></i></div>
+                            <div class="icon document" onclick="copyliPost()"><i class="fas fa-file-lines"></i></div>
+                            <div class="icon palette"><i class="fas fa-palette"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Gmail -->
+                <div id="gmail" class="tab-content">
+                    <div class="row">
+                        <div class="field">
+                            <label>Sender Mail</label>
+                            <input type="text" id="sendergmail" placeholder="Type here..." onkeyup="sendermail()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>Receiver Mail</label>
+                            <input type="text" id="receivergmail" placeholder="Type here..." onkeyup="receivermail()">
+                            </div>
+                        
+                        <div class="field">
+                            <label>Date and Time</label>
+                            <input type="text" placeholder="5 hours ago" id="gmaildt" onkeyup="DataTime()">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label>Name</label>
+                            <input type="text" id="gmailname" placeholder="Type here..." onkeyup="Name()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>Subject</label>
+                            <input type="text" id="gmailsub" placeholder="Type here..." onkeyup="subject()">
+                        </div>
+                        
+                        <div class="field">
+                            <label>Mail</label>
+                            <input type="text" placeholder="Type here..." id="typemail" onkeyup="mail()">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label>User Profile</label>
+                            <input type="file" id="gmailProfileInput" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="uploadgmailProfile()">Upload Profile Picture</button>
+                        </div>
+                    </div>
+
+                    <div class="gmailpostview">
+                        <div class="gmailpostcontainer" id="gmailBox">
+                            <div class="post-header">
+                                <div class="profile">
+                                    <div class="x-profile-row">
+                                        <div class="profile-pic" id="gmailProfilePreview"><!-- Image will appear here --></div>
+                                        <div class="down">
+                                            <span style="font-weight:bold;font-size: 14px;" id="showname"></span>
+                                            <div class="to">to <span id="showreceiveremail"></span><button onclick="toggleBox()" id="btn">⌃</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="greybox" id="box">
+                                <br>
+                                <!--From--><div class="gmail">From <span style="color: black; margin-left: 15px;" id="showname2"></span><span id="showsenderemail"></span></div>
+                                <!--to--><div class="gmail">To <span style="margin-left: 30px;" id="showreceiveremail2"></span></div>
+                                <!--Date--><div class="gmail">Date <span style="color: black;margin-left: 20px;" id="showDT"></span></div>
+                                <!--Subject--><div class="gmail">Subject <span style="margin-left: 5px;" id="showSubject"></span></div>
+                                <br>
+                            
+                            </div>
+
+                            <!--email-->
+                            <div class="mail"><span id="showemail"></span></div>
+                        </div>
+                        <div class="icon-container">
+                            <div class="icon download" onclick="downloadgmail()"><i class="fas fa-arrow-down"></i></div>
+                            <div class="icon share" onclick="sharegmail()"><i class="fas fa-share-nodes"></i></div>
+                            <div class="icon document" onclick="copygmail()"><i class="fas fa-file-lines"></i></div>
+                            <div class="icon palette" ><i class="fas fa-palette"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="snapchat" class="tab-content">Snapchat Content</div>
+            </div>
+            <div class="cloud-wrapper"><img src="images/Clouds.png" alt="Clouds"></div>
+        </div>
+
+        <!--White Box-->
+        <div class="whitebox">
+            <div class="why"> To Create Fake Post?</div>
+            <section class="steps-section">
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <div class="step-card"></div>
+                    <h3>Enter your content</h3>
+                    <p>Select from a wide variety of options: <br>Instagram, Facebook, Snapchat, etc.</p>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <div class="step-card"></div>
+                    <h3>Customise and design it</h3>
+                    <p>Fill in all the information and use our design<br> tool to make your fake post unique.</p>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <div class="step-card"></div>
+                    <h3>Download your Fake Post</h3>
+                    <p>Get your fake post in different formats (pdf,<br> png, svg), print it or show it in a digital format and voila!</p>
+                </div>
+            </section>
+            <center><button class="my-button" type="button">Create Fake Post</button></center>
+        </div>        
+        
+        <section class="info-section">
+            <h1>Everything You Need To Know</h1>
+            <div class="content-wrapper">
+                <!-- LEFT IMAGE --> 
+                <div class="image-box">
+                    <img src="images/iPhone 16 Dark.png" alt="Phone Preview" class="someclass">
+                </div>
+                
+                <!-- RIGHT ACCORDION -->
+                <div class="accordion">
+                    <div class="accordion-item active">
+                        <div class="accordion-title">
+                            What is Fake Post?
+                            <span>⌃</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>
+                                The term “QR” stands for “quick response” and refers to instant access to <br>
+                                the information contained in the Code. It is, in short, the evolution of the barcode,<br>
+                                made up of patterns of black and white pixels. Denso Wave, a Japanese<br>
+                                subsidiary of Toyota Denso, developed them in order to mark the components<br>
+                                of their cars and thus speed up logistics in their production. Currently, it has<br>
+                                gained great popularity, due to its versatility and accessibility, thanks to the<br>
+                                functions of smart phones.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-title">
+                            Know the benefits of using Fake Post
+                            <span>⌄</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-title">
+                            How to start using Fake Post ?
+                            <span>⌄</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-left">
+                <p class="highlight">
+                    Create free Fake Post instantly – <br>
+                    no login required, no downloads needed.
+                </p>
+                <p>Made with ❤️ in India.</p>
+            </div>
+            
+            <div class="footer-links">
+                <div>
+                    <h4>About</h4>
+                    <a href="#">Best Fake Post Generator</a>
+                    <a href="#">How it works</a>
+                    <a href="#">Blog</a>
+                    <a href="#">FAQs</a>
+                </div>
+                
+                <div>
+                    <h4>Fake Post</h4>
+                    <a href="#">Fake Snapchat</a>
+                    <a href="#">Fake Instagram</a>
+                    <a href="#">Fake Facebook</a>
+                    <a href="#">Fake LinkedIn</a>
+                </div>
+            </div>
+        </footer>
+        <hr>
+        <div class="copyright">
+            <p><span>© 2025</span> Siddhi Software Company <span>- All Rights Reserved</span> </p>
+            <div class="terms">    
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms Of Use</a>
+            </div>
+        </div>
+      <script src="script.js" defer></script>
+</body>
+</html>
