@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fake Post Generator</title>
+    <title>Fake Post Generatorrr</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="instapostview">
-                    <div class="post-container" id="instaBox">
+                    <div class="post-container" id="instaBox" >
                         <!-- Header -->
                         <div class="post-header">
                             <div class="profile">
@@ -121,7 +121,7 @@
 
             <!--Facebook Post-->
         
-                <div id="facebook" class="tab-content">
+                <div id="facebook" class="tab-content" >
                     <div class="row">
                         <div class="field">
                             <label>UserName</label>
@@ -136,7 +136,7 @@
                         
                         <div class="field">
                             <label>Time</label>
-                            <input type="text" placeholder="5 hours ago" id="fbtime" onkeyup="fbTime()">
+                            <input type="text" placeholder="11:00 AM" id="fbtime" onkeyup="fbTime()">
                         </div>
                     </div>
 
@@ -186,12 +186,25 @@
                             <br>
                             <!-- Likes/Comment -->
                             <div class="fblike">
-                                <img width="25px" height="25px" style="position: absolute; margin-top: -3px;" src="images/fblike.jpeg">
-                                <span id="showfblike"></span>
+                                <div class="fblike-box"><i class="fa-solid fa-thumbs-up"></i></div>
+                                <span style="margin: 0;" id="showfblike"></span>
                                 <span class="fbcomment" id="showfbcomment"></span>
                             </div>
                             <br>
-                            <img width="300px" src="images/fbfooter.jpeg" >
+                            <div class="fb-actions">
+                                <div class="action">
+                                    <i class="fa-regular fa-thumbs-up"></i>
+                                    <span>Like</span>
+                                </div>
+                                <div class="action">
+                                    <i class="fa-regular fa-comment"></i>
+                                    <span>Comment</span>
+                                </div>
+                                <div class="action">
+                                    <i class="fa-solid fa-share"></i>
+                                    <span>Share</span>
+                                </div>
+                            </div>
                         </div>
                         <div class="icon-container">
                             <div class="icon download" onclick="downloadfbPost()"><i class="fas fa-arrow-down"></i></div>
@@ -236,7 +249,7 @@
                         </div>
                         <div class="field">
                             <label>Date</label>
-                            <input type="text" placeholder="500K" id="xdate" onkeyup="xdate()" >
+                            <input type="text" placeholder="mm-dd-yy" id="xdate" onkeyup="xdate()" >
                         </div>
                     </div>
 
@@ -263,7 +276,23 @@
                                 <span id="showxtime"></span>
                                 <span id="showxdate"></span>
                             </div>
-                            <img class="twitterfooter" src="images/twitterfooter.jpeg" class="someclass">
+                            <hr>
+                            <div class="counts">
+                                <span><strong>82k</strong> Retweets</span>
+                                <span><strong>45k</strong> Quotes</span>
+                                <span><strong>91k</strong> Likes</span>
+                                <span><strong>78k</strong> Bookmarks</span>
+                            </div>
+                            <!-- Divider -->
+                             <hr>
+                             <!-- Actions -->
+                            <div class="xactions">
+                                <i class="fa-regular fa-comment"></i>
+                                <i class="fa-solid fa-retweet"></i>
+                                <i class="fa-solid fa-heart active"></i>
+                                <i class="fa-regular fa-bookmark"></i>
+                                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                            </div>
                         </div>
                         <div class="icon-container">
                             <div class="icon download" onclick="downloadxPost()"><i class="fas fa-arrow-down"></i></div>
@@ -276,7 +305,7 @@
 
                 <!--Linkedin Post-->
 
-                <div id="linkedin" class="tab-content">
+                <div id="linkedin" class="tab-content" >
                     <div class="row">
                         <div class="field">
                             <label>UserName</label>
@@ -315,7 +344,7 @@
                     <div class="row">
                         <div class="field">
                             <label>Time</label>
-                            <input type="text" placeholder="20K" id="litime" onkeyup="liTime()">
+                            <input type="text" placeholder="type here....." id="litime" onkeyup="liTime()">
                         </div>
                     </div>
                     <div class="lipostview">
@@ -340,10 +369,28 @@
                             <br>
                             <!-- Likes/Comment -->
                             <div class="lilike">
-                                <img class="lilikepost" src="images/lilike.jpeg" class="someclass">
-                                <span style="margin-left: 25px;" id="showlilike"></span>
+                                <div class="liicon-box">  <i class="fa-solid fa-thumbs-up"></i></div>
+                                <span id="showlilike"></span>
                             </div>
-                            <img width="300px" src="images/lifooter.jpeg" class="someclass">
+                            
+                            <div class="li-actions">
+                                <div class="li-action active">
+                                    <i class="fa-solid fa-thumbs-up"></i>
+                                    <span>Like</span>
+                                </div>
+                                <div class="li-action">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    <span>Comment</span>
+                                </div>
+                                <div class="li-action">
+                                    <i class="fa-solid fa-repeat"></i>
+                                    <span>Repost</span>
+                                </div>
+                                <div class="li-action">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                    <span>Send</span>
+                                </div>
+                            </div>
                         </div>
                         <div class="icon-container">
                             <div class="icon download" onclick="downloadliPost()"><i class="fas fa-arrow-down"></i></div>
