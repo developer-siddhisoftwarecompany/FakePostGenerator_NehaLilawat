@@ -4,6 +4,12 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 .bluebox {
     min-height: 850px;
     width: 100%;
@@ -60,7 +66,7 @@
   background: #3aa0f3;
   padding: 6px;
   border-radius: 12px;
-  height: 300px;
+  height: 350px;
 }
 
 .tab-content {
@@ -68,6 +74,8 @@
   background: transparent;
   padding: 15px;
   border-radius: 8px;
+    align-items: flex-start;
+
 }
 
 .tab-content.active {
@@ -129,10 +137,13 @@ small {
   border-radius: 15px;
   padding: 15px;
   margin-top: -280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .post-container {
-    width: 250px;
+    width: 200px;
     background: #fff;
     border-radius: 12px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
@@ -165,7 +176,7 @@ small {
 
 /* POST IMAGE */
 .post-image {
-    width: 250px;
+    width: 200px;
     height: 170px;
     background:
         linear-gradient(45deg, #ccc 25%, transparent 25%),
@@ -196,7 +207,7 @@ small {
     display: flex;
     justify-content: space-between;
     padding: 10px;
-    font-size: 20px;
+    font-size: 17px;
 }
 
 .post-actions i {
@@ -239,7 +250,7 @@ small {
 }
 
 .comment {
-    font-size: 14px;
+    font-size: 13px;
     padding: 1px 10px ;
     color:gray;
     
@@ -261,21 +272,27 @@ small {
 
 /*Facebook*/
 .fbpostview {
-  width: 350px;
+  width: 320px;
   margin-left: 600px;
   background: #3aa0f3;
   flex: 1;
   border-radius: 15px;
   padding: 15px;
-  margin-top: -290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  top: -290px;
 }
 .fbpostcontainer {
-    width: 300px;
+    width: 270px;
     background: #fff;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     margin-left:10px;
+    position: relative;
+  z-index: 1;
 }
 
 /* FB Profile Image */
@@ -297,7 +314,7 @@ small {
 
 /* FB Post Image */
 .fb-post-image {
-    width: 300px;
+    width: 270px;
     height: 200px;
     background:
         linear-gradient(45deg, #ccc 25%, transparent 25%),
@@ -335,11 +352,20 @@ small {
     
 }
 
-.fblike
-{
-    color: grey;
-    font-size: 12px;
+.fblike {
+  display: flex;
+  align-items: center;
+  gap: 6px;          /* space between icon and text */
 }
+
+
+
+#showfblike,
+#showfbcomment {
+  white-space: nowrap;   /* prevents breaking to next line */
+  font-size: 14px;
+}
+
 .fblike span
 {
     margin-left:30px;
@@ -356,19 +382,66 @@ small {
     
     color:darkgrey;
 }
+.fblike-box {
+  width: 20px;
+  height: 20px;
+  background: #1877f2; /* Facebook blue */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
+  
+}
+
+.fblike-box i {
+  color: #fff;
+  font-size: 10px;
+}
+
+.fb-actions {
+  background: #fff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* Buttons */
+.action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #65676b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.action i {
+  font-size: 18px;
+}
+
+/* Hover effect */
+.action:hover {
+  color: #1877f2;
+}
 
 /*Linkedin*/
 .lipostview {
-  width: 350px;
+  width: 300px;
   margin-left: 600px;
   background: #3aa0f3;
   flex: 1;
   border-radius: 15px;
   padding: 15px;
   margin-top: -280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .lipostcontainer {
-    width: 300px;
+    width: 250px;
     background: #fff;
     border-radius: 12px;
     overflow: hidden;
@@ -395,7 +468,7 @@ small {
 
 /* LinkedIn Post Image */
 .li-post-image {
-    width: 300px;
+    width: 250px;
     height: 200px;
     background:
         linear-gradient(45deg, #ccc 25%, transparent 25%),
@@ -428,7 +501,9 @@ small {
 {
     color: gray;
     font-size: 12px;
-    margin-left: 10px;
+     display: flex;
+  align-items: center;
+  gap: 6px; 
     
 }
 .lilikepost
@@ -446,8 +521,52 @@ small {
     margin-left: 15px;
 }
 
+.liicon-box {
+  width: 20px;
+  height: 20px;
+  background: #1d9bf0; /* X blue */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%; /* circle */
+}
+
+/* Icon */
+.liicon-box i {
+  color: #fff;
+  font-size: 10px;
+  line-height: 1; /* 🔥 prevents cut */
+}
+
+.li-actions {
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  max-width: 600px;
+  margin: auto;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Action item */
+.li-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #666;
+  font-size: 6px;
+  cursor: pointer;
+}
+
+/* Icon */
+.li-action i {
+  font-size: 18px;
+  line-height: 1; /* 🔥 prevents cut */
+}
 
 
+/* x */
 .xpostview {
   width: 350px;
   margin-left: 600px;
@@ -456,6 +575,9 @@ small {
   border-radius: 15px;
   padding: 15px;
   margin-top: -200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .xpostcontainer {
     width: 300px;
@@ -504,9 +626,52 @@ font-size: 13px;
     margin-left: 15px;
 
 }
-.twitterfooter
-{
-    width: 300px;
+.counts {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #536471;
+  flex-wrap: wrap;
+  margin-left: 3px;
+
+}
+
+.counts strong {
+  color: #000;
+}
+
+/* Divider */
+.xpostcontainer hr{
+    border: none;
+  border-top: 1px solid #e1e8ed;
+  margin: 0;  
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+/* Actions row */
+.xactions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #536471;
+  font-size: 18px;
+  padding: 0px 16px 16px; /* 🔥 extra bottom space */
+
+}
+
+.xactions i {
+  cursor: pointer;
+}
+
+/* Active like */
+.xactions .active {
+  color: #f91880; /* X heart color */
+}
+
+/* Hover effect */
+.xactions i:hover {
+  color: #1d9bf0;
 }
 
 .gmailpostview {
@@ -517,6 +682,9 @@ font-size: 13px;
   border-radius: 15px;
   padding: 15px;
   margin-top: -280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .gmailpostcontainer {
     width: 300px;
@@ -557,9 +725,13 @@ font-size: 13px;
 /* ICON BAR */
 .icon-container {
   display:flex;
+    justify-content: center;
+
   gap:15px;
   margin-top:20px;
   margin-left: 10px;
+  position: relative;
+  z-index: 999;
 }
 
 .icon {
@@ -849,3 +1021,101 @@ hr {
 .icon-container {
     z-index: 10;
 }
+
+
+/* ===============================
+   1020px & BELOW
+   =============================== */
+@media (max-width: 1020px) {
+
+  /* Header logo center */
+  .logo,
+  .site-title,
+  header h1 {
+    text-align: center;
+    margin: 0 auto 20px;
+  }
+
+  /* Menu bar center */
+  .menu-bar {
+    justify-content: center;
+    margin: 20px auto;
+  }
+
+  /* Main layout stack */
+  .tab-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  /* Full input box first */
+  .content {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Preview comes UNDER inputs */
+  .instapostview,
+  .fbpostview,
+  .xpostview,
+  .lipostview,
+  .gmailpostview {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
+
+/* ===============================
+   720px & BELOW
+   =============================== */
+@media (max-width: 720px) {
+
+  .blue-inner {
+    padding: 0 16px;
+  }
+
+  .menu-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    width: 100%;
+  }
+}
+
+
+/* ===============================
+   350px & BELOW
+   =============================== */
+@media (max-width: 350px) {
+
+  .blue-inner {
+    padding: 0 10px;
+  }
+
+  .menu-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .instapostview,
+  .fbpostview,
+  .xpostview,
+  .lipostview,
+  .gmailpostview {
+    max-width: 100%;
+  }
+}
+
